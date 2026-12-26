@@ -7,12 +7,13 @@ export const site = {
 };
 
 export const stack = [
-	'Python',
-	'FastAPI',
-	'Docker',
-	'MariaDB',
-	'Redis',
-	'Linux',
 	'TypeScript',
+	'Node.js',
+	'Vue 3',
+	'PostgreSQL',
+	'FFmpeg',
+	'Python',
+	'Docker',
+	'Linux',
 	'Astro',
 ];

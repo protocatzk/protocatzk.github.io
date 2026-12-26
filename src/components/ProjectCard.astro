@@ -1,24 +1,22 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { formatDate, useTranslations } from '../i18n/utils';
+import { assetPath, formatDate, useTranslations } from '../i18n/utils';
 import { languageColor } from '../lib/languages';
 import type { Project } from '../lib/projects';
 
 interface Props {
 	project: Project;
-	index: number;
 	lang: Lang;
-	variant?: 'flagship' | 'feature';
 }
 
-const { project, index, lang, variant = 'feature' } = Astro.props;
+const { project, lang } = Astro.props;
 const t = useTranslations(lang);
 const dotColor = languageColor(project.language);
 ---
 
-<a class:list={['project-card', variant]} href={project.url}>
+<a class:list={['project-card', project.name.toLowerCase()]} href={project.url}>
 	<div class="card-top">
-		<span class="card-index">{String(index).padStart(2, '0')}</span>
+		{project.logo && <img class="project-logo" src={assetPath(project.logo)} alt="" width="56" height="56" />}
 		{
 			project.language && (
 				<span class="card-lang">

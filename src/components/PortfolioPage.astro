@@ -22,7 +22,8 @@ const projects = (await getProjects(lang)).map((project) => ({
 }));
 
 const mainProjects = projects.filter((project) => project.featured);
-const otherProjects = projects.filter((project) => !project.featured);
+const predecessors = projects.filter((project) => project.predecessor);
+const otherProjects = projects.filter((project) => !project.featured && !project.predecessor);
 ---
 
 <Layout lang={lang} title={t('meta.title')} description={t('meta.description')}>
@@ -108,36 +109,38 @@ const otherProjects = projects.filter((project) => !project.featured);
 					<>
 						{mainProjects.length > 0 && (
 							<div class="project-group">
-								<div class="group-head">
-									<p class="group-label">{t('projects.main')}</p>
-								</div>
 								<div class="project-grid">
-									{mainProjects.map((project, index) => (
-										<ProjectCard
-											project={project}
-											index={index + 1}
-											lang={lang}
-											variant={index === 0 ? 'flagship' : 'feature'}
-										/>
-									))}
+									{mainProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
 								</div>
+							</div>
+						)}
+
+						{predecessors.length > 0 && (
+							<div class="project-group">
+								<div class="group-head">
+									<h3 class="group-label">{t('projects.predecessor')}</h3>
+								</div>
+								<ul class="mini-list">
+									{predecessors.map((project) => (
+										<li><MiniProject project={project} lang={lang} /></li>
+									))}
+								</ul>
 							</div>
 						)}
 
 						{otherProjects.length > 0 && (
 							<div class="project-group">
 								<div class="group-head">
-									<p class="group-label">{t('projects.other')}</p>
+									<h3 class="group-label">{t('projects.other')}</h3>
 									<a class="group-link" href={site.repos}>
 										{t('projects.all')} <span aria-hidden="true">↗</span>
 									</a>
 								</div>
 								<ul class="mini-list">
-									{otherProjects.map((project, index) => (
+									{otherProjects.map((project) => (
 										<li>
 											<MiniProject
 												project={project}
-												index={mainProjects.length + index + 1}
 												lang={lang}
 											/>
 										</li>

@@ -10,9 +10,9 @@ export const ui = {
 	de: {
 		'meta.title': 'Proto — Software für Livestreams & Automatisierung',
 		'meta.description':
-			'Portfolio von Proto: TokTracker, Restreamer und Automatisierung für Livestreams. Gebaut mit Python, Docker und Linux.',
+			'Portfolio von Proto: RELAY für Livestream-Regie, Orion für TikTok-LIVE-Tracking und TokTracker als Vorgänger von Orion.',
 
-		'brand.subtitle': 'PYTHON · DOCKER · LINUX',
+		'brand.subtitle': 'TYPESCRIPT · PYTHON',
 		'nav.label': 'Hauptnavigation',
 		'nav.projects': 'Projekte',
 		'nav.about': 'Über',
@@ -20,15 +20,15 @@ export const ui = {
 		'lang.label': 'Sprache wechseln',
 		'skip': 'Zum Inhalt springen',
 
-		'hero.eyebrow': '// PORTFOLIO',
-		'hero.title': 'Software für Livestreams, Daten und Automatisierung.',
+		'hero.eyebrow': 'PORTFOLIO',
+		'hero.title': 'Tools für Livestreams und ihre Daten.',
 		'hero.lead':
-			'Ich bin Proto, Entwickler aus Deutschland. Ich baue Tools, die ich selbst brauche: Echtzeit-Tracking, Stream-Recording und Automatisierung. Meistens mit Python, Docker und Linux.',
+			'Ich bin Proto, Entwickler aus Deutschland. Mit RELAY steuere ich Livestreams für YouTube. Orion erfasst TikTok-LIVE-Ereignisse und macht sie auswertbar.',
 		'hero.cta.projects': 'Projekte ansehen',
 		'hero.cta.github': 'GitHub',
 		'hero.pill.location': 'Deutschland',
 		'hero.pill.hosting': 'Self-hosted',
-		'hero.pill.stack': 'Python · Docker',
+		'hero.pill.stack': 'TypeScript · Vue 3',
 
 		'profile.label': 'Profil',
 		'profile.role': 'Software & Infrastruktur',
@@ -39,11 +39,11 @@ export const ui = {
 		'profile.status': 'STATUS',
 		'profile.status.value': 'Public Repos',
 
-		'projects.eyebrow': '01 / PROJEKTE',
+		'projects.eyebrow': 'PROJEKTE',
 		'projects.title': 'Was ich baue',
 		'projects.hint':
-			'Die drei Hauptprojekte zuerst, darunter kleinere Tools und Experimente.',
-		'projects.main': 'Hauptprojekte',
+			'Livestream-Regie mit RELAY, Event-Tracking mit Orion.',
+		'projects.predecessor': 'Projektgeschichte',
 		'projects.other': 'Weitere Projekte',
 		'projects.updated': 'Aktualisiert',
 		'projects.stars': 'Sterne',
@@ -52,15 +52,15 @@ export const ui = {
 		'projects.all': 'Alle Repositories',
 		'projects.noDescription': 'Keine Beschreibung im Repository hinterlegt.',
 
-		'about.eyebrow': '02 / ÜBER',
+		'about.eyebrow': 'ÜBER',
 		'about.title': 'Wie ich arbeite.',
 		'about.p1':
 			'Ich baue am liebsten Systeme, die im Hintergrund laufen: Daten sammeln, verarbeiten und verfügbar machen. Wenn mir ein Tool fehlt, baue ich es selbst — und meistens bleibt es dann im Einsatz.',
 		'about.p2':
-			'Mein Stack ist bewusst klein: Python für Logik und Daten, Docker für reproduzierbare Deployments, Linux als Basis. Im Frontend reicht mir eine statische Seite ohne unnötigen Ballast.',
+			'RELAY und Orion setzen auf TypeScript und Vue. Python steckt in TokTracker und meinen Automatisierungen. Docker und Linux bilden die Basis für den Betrieb.',
 		'about.stack': 'STACK',
 
-		'contact.eyebrow': '03 / KONTAKT',
+		'contact.eyebrow': 'KONTAKT',
 		'contact.title': 'Fragen oder Ideen?',
 		'contact.text':
 			'Wenn du Fragen zu einem Projekt hast oder etwas Ähnliches brauchst, schreib mir auf GitHub. Dort liegen auch alle Repositories.',
@@ -72,9 +72,9 @@ export const ui = {
 	en: {
 		'meta.title': 'Proto — Software for livestreams & automation',
 		'meta.description':
-			'Portfolio of Proto: TokTracker, Restreamer and automation for livestreams. Built with Python, Docker and Linux.',
+			'Portfolio of Proto: RELAY for live production, Orion for TikTok LIVE tracking, and its predecessor TokTracker.',
 
-		'brand.subtitle': 'PYTHON · DOCKER · LINUX',
+		'brand.subtitle': 'TYPESCRIPT · PYTHON',
 		'nav.label': 'Main navigation',
 		'nav.projects': 'Projects',
 		'nav.about': 'About',
@@ -82,15 +82,15 @@ export const ui = {
 		'lang.label': 'Switch language',
 		'skip': 'Skip to content',
 
-		'hero.eyebrow': '// PORTFOLIO',
-		'hero.title': 'Software for livestreams, data and automation.',
+		'hero.eyebrow': 'PORTFOLIO',
+		'hero.title': 'Tools for livestreams and their data.',
 		'hero.lead':
-			"I'm Proto, a developer based in Germany. I build tools I need myself: real-time tracking, stream recording and automation. Mostly with Python, Docker and Linux.",
+			"I'm Proto, a developer based in Germany. I use RELAY to run live productions on YouTube. Orion records TikTok LIVE events and makes them available for analysis.",
 		'hero.cta.projects': 'See projects',
 		'hero.cta.github': 'GitHub',
 		'hero.pill.location': 'Germany',
 		'hero.pill.hosting': 'Self-hosted',
-		'hero.pill.stack': 'Python · Docker',
+		'hero.pill.stack': 'TypeScript · Vue 3',
 
 		'profile.label': 'Profile',
 		'profile.role': 'Software & infrastructure',
@@ -101,11 +101,11 @@ export const ui = {
 		'profile.status': 'STATUS',
 		'profile.status.value': 'Public repos',
 
-		'projects.eyebrow': '01 / PROJECTS',
+		'projects.eyebrow': 'PROJECTS',
 		'projects.title': 'What I build',
 		'projects.hint':
-			'The three main projects first, followed by smaller tools and experiments.',
-		'projects.main': 'Main projects',
+			'Live production with RELAY, event tracking with Orion.',
+		'projects.predecessor': 'Project history',
 		'projects.other': 'More projects',
 		'projects.updated': 'Updated',
 		'projects.stars': 'Stars',
@@ -114,15 +114,15 @@ export const ui = {
 		'projects.all': 'All repositories',
 		'projects.noDescription': 'No description provided in the repository.',
 
-		'about.eyebrow': '02 / ABOUT',
+		'about.eyebrow': 'ABOUT',
 		'about.title': 'How I work.',
 		'about.p1':
 			'I like building systems that run in the background: collecting, processing and exposing data. When a tool is missing, I build it myself — and most of the time it stays in use.',
 		'about.p2':
-			'My stack is deliberately small: Python for logic and data, Docker for reproducible deployments, Linux as the base. On the frontend, a static site without extra weight is enough.',
+			'RELAY and Orion use TypeScript and Vue. Python powers TokTracker and my automation tools. I deploy on Docker and Linux.',
 		'about.stack': 'STACK',
 
-		'contact.eyebrow': '03 / CONTACT',
+		'contact.eyebrow': 'CONTACT',
 		'contact.title': 'Questions or ideas?',
 		'contact.text':
 			'If you have questions about a project or need something similar, message me on GitHub. All repositories are there too.',

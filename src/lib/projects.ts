@@ -1,3 +1,4 @@
+import fallback from '../data/repos.fallback.json';
 import { excludedRepos, projectOverrides } from '../data/projects';
 import type { Lang } from '../i18n/ui';
 import { getRepos } from './github';
@@ -7,6 +8,8 @@ export type Project = {
 	title: string;
 	description: string;
 	url: string;
+	logo?: string;
+	predecessor: boolean;
 	language: string | null;
 	stars: number;
 	updatedAt: string;
@@ -15,18 +18,29 @@ export type Project = {
 };
 
 export async function getProjects(lang: Lang): Promise<Project[]> {
-	const repos = await getRepos();
+	const repos = new Map((await getRepos()).map((repo) => [repo.name.toLowerCase(), repo]));
 
-	return repos
+	for (const repo of fallback) {
+		const name = repo.name.toLowerCase();
+		const override = projectOverrides[name];
+
+		if ((override?.featured || override?.predecessor) && !repos.has(name)) {
+			repos.set(name, repo);
+		}
+	}
+
+	return [...repos.values()]
 		.filter((repo) => !excludedRepos.has(repo.name))
 		.map((repo) => {
-			const override = projectOverrides[repo.name];
+			const override = projectOverrides[repo.name.toLowerCase()];
 
 			return {
 				name: repo.name,
 				title: override?.title ?? repo.name,
 				description: override?.description[lang] ?? repo.description ?? '',
-				url: repo.url,
+				url: override?.url ?? repo.url,
+				logo: override?.logo,
+				predecessor: override?.predecessor ?? false,
 				language: repo.language,
 				stars: repo.stars,
 				updatedAt: repo.updatedAt,
