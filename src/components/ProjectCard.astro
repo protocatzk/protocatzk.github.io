@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { assetPath, formatDate, useTranslations } from '../i18n/utils';
+import { assetPath, formatDate } from '../i18n/utils';
 import { languageColor } from '../lib/languages';
 import type { Project } from '../lib/projects';
 
@@ -10,45 +10,27 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
-const t = useTranslations(lang);
 const dotColor = languageColor(project.language);
 ---
 
 <a class:list={['project-card', project.name.toLowerCase()]} href={project.url}>
 	<div class="card-top">
-		{project.logo && <img class="project-logo" src={assetPath(project.logo)} alt="" width="56" height="56" />}
-		{
-			project.language && (
-				<span class="card-lang">
-					<span class="lang-dot" style={`--dot: ${dotColor}`} aria-hidden="true" />
-					{project.language}
-				</span>
-			)
-		}
+		{project.logo && <img class="project-logo" src={assetPath(project.logo)} alt="" width="44" height="44" />}
+		<span class="card-arrow arrow-ext" aria-hidden="true">↗</span>
 	</div>
 
 	<h3 class="card-title">{project.title}</h3>
 	<p class="card-desc">{project.description}</p>
 
-	{
-		project.tags.length > 0 && (
-			<ul class="card-tags">
-				{project.tags.map((tag) => (
-					<li>{tag}</li>
-				))}
-			</ul>
-		)
-	}
-
 	<div class="card-foot">
-		<span class="meta">
-			<span>{t('projects.updated')} {formatDate(project.updatedAt, lang)}</span>
+		<span class="card-meta">
 			{
-				project.stars > 0 && (
-					<span>★ {project.stars} {t('projects.stars')}</span>
+				project.language && (
+					<span class="lang-dot" style={`--dot: ${dotColor}`} aria-hidden="true" />
 				)
 			}
+			<span>{project.tags.slice(0, 3).join(' · ')}</span>
 		</span>
-		<span class="open">{t('projects.open')} ↗</span>
+		<span class="card-date">{formatDate(project.updatedAt, lang)}</span>
 	</div>
 </a>

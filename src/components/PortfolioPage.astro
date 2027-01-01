@@ -16,14 +16,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const projects = (await getProjects(lang)).map((project) => ({
-	...project,
-	description: project.description || t('projects.noDescription'),
-}));
+const projects = await getProjects(lang);
 
 const mainProjects = projects.filter((project) => project.featured);
-const predecessors = projects.filter((project) => project.predecessor);
-const otherProjects = projects.filter((project) => !project.featured && !project.predecessor);
+const secondaryProjects = projects
+	.filter((project) => !project.featured && Boolean(project.description))
+	.slice(0, 5);
 ---
 
 <Layout lang={lang} title={t('meta.title')} description={t('meta.description')}>
@@ -31,118 +29,60 @@ const otherProjects = projects.filter((project) => !project.featured && !project
 
 	<main id="main">
 		<section class="hero wrap">
-			<div>
-				<p class="eyebrow">{t('hero.eyebrow')}</p>
-				<h1>{t('hero.title')}</h1>
-				<p class="lead">{t('hero.lead')}</p>
-
-				<div class="actions">
-					<a class="btn primary" href="#projects">
-						{t('hero.cta.projects')}
-						<span class="arrow" aria-hidden="true">↓</span>
-					</a>
-					<a class="btn" href={site.github}>
-						{t('hero.cta.github')}
-						<span class="arrow" aria-hidden="true">↗</span>
-					</a>
-				</div>
-
-				<ul class="pills">
-					<li>{t('hero.pill.location')}</li>
-					<li>{t('hero.pill.hosting')}</li>
-					<li>{t('hero.pill.stack')}</li>
-				</ul>
+			<div class="identity">
+				<img
+					class="avatar"
+					src={assetPath(site.avatar)}
+					alt=""
+					width="40"
+					height="40"
+					loading="eager"
+				/>
+				<span class="identity-name">{site.name}</span>
+				<span class="identity-sep" aria-hidden="true">·</span>
+				<a class="identity-handle" href={site.github}>@{site.handle}</a>
 			</div>
 
-			<aside class="profile-card" aria-label={t('profile.label')}>
-				<div class="profile-head">
-					<img
-						src={assetPath(site.avatar)}
-						alt=""
-						width="64"
-						height="64"
-						loading="eager"
-					/>
-					<div>
-						<div class="profile-name">{site.name}</div>
-						<span class="profile-role">{t('profile.role')}</span>
-					</div>
-				</div>
+			<h1>{t('hero.title')}</h1>
+			<p class="lead">{t('hero.lead')}</p>
 
-				<dl class="specs">
-					<div>
-						<dt>{t('profile.handle')}</dt>
-						<dd>@{site.handle}</dd>
-					</div>
-					<div>
-						<dt>{t('profile.base')}</dt>
-						<dd>{t('hero.pill.location')}</dd>
-					</div>
-					<div>
-						<dt>{t('profile.focus')}</dt>
-						<dd>{t('profile.focus.value')}</dd>
-					</div>
-					<div>
-						<dt>{t('profile.status')}</dt>
-						<dd class="status-value">{t('profile.status.value')}</dd>
-					</div>
-				</dl>
-
-				<a class="profile-link" href={site.github}>
-					<span>github.com/{site.handle}</span>
-					<span aria-hidden="true">↗</span>
+			<div class="actions">
+				<a class="btn primary" href="#projects">
+					{t('hero.cta.projects')}
+					<span class="arrow arrow-down" aria-hidden="true">↓</span>
 				</a>
-			</aside>
+				<a class="btn" href={site.github}>
+					{t('hero.cta.github')}
+					<span class="arrow arrow-ext" aria-hidden="true">↗</span>
+				</a>
+			</div>
 		</section>
 
 		<section class="section wrap" id="projects">
 			<div class="section-head">
-				<div>
-					<p class="eyebrow">{t('projects.eyebrow')}</p>
-					<h2>{t('projects.title')}</h2>
-				</div>
-				<p class="section-hint">{t('projects.hint')}</p>
+				<h2 class="section-label">{t('projects.title')}</h2>
+				<a class="section-link" href={site.repos}>
+					{t('projects.all')}
+					<span class="arrow-ext" aria-hidden="true">↗</span>
+				</a>
 			</div>
 
 			{
 				projects.length > 0 ? (
 					<>
 						{mainProjects.length > 0 && (
-							<div class="project-group">
-								<div class="project-grid">
-									{mainProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
-								</div>
+							<div class="project-grid">
+								{mainProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
 							</div>
 						)}
 
-						{predecessors.length > 0 && (
-							<div class="project-group">
-								<div class="group-head">
-									<h3 class="group-label">{t('projects.predecessor')}</h3>
-								</div>
+						{secondaryProjects.length > 0 && (
+							<div class="more-projects">
+								<h3 class="sub-label">{t('projects.more')}</h3>
 								<ul class="mini-list">
-									{predecessors.map((project) => (
-										<li><MiniProject project={project} lang={lang} /></li>
-									))}
-								</ul>
-							</div>
-						)}
-
-						{otherProjects.length > 0 && (
-							<div class="project-group">
-								<div class="group-head">
-									<h3 class="group-label">{t('projects.other')}</h3>
-									<a class="group-link" href={site.repos}>
-										{t('projects.all')} <span aria-hidden="true">↗</span>
-									</a>
-								</div>
-								<ul class="mini-list">
-									{otherProjects.map((project) => (
+									{secondaryProjects.map((project) => (
 										<li>
-											<MiniProject
-												project={project}
-												lang={lang}
-											/>
+											<MiniProject project={project} lang={lang} />
 										</li>
 									))}
 								</ul>
@@ -150,46 +90,25 @@ const otherProjects = projects.filter((project) => !project.featured && !project
 						)}
 					</>
 				) : (
-					<p class="section-hint">{t('projects.empty')}</p>
+					<p class="empty-state">{t('projects.empty')}</p>
 				)
 			}
 		</section>
 
 		<section class="section wrap" id="about">
 			<div class="section-head">
-				<div>
-					<p class="eyebrow">{t('about.eyebrow')}</p>
-					<h2>{t('about.title')}</h2>
-				</div>
+				<h2 class="section-label">{t('about.title')}</h2>
 			</div>
 
 			<div class="about-grid">
-				<div class="prose">
-					<p>{t('about.p1')}</p>
-					<p>{t('about.p2')}</p>
-				</div>
+				<p class="about-text">{t('about.text')}</p>
 
-				<div>
-					<p class="stack-label">{t('about.stack')}</p>
-					<ul class="chips">
+				<div class="stack-block">
+					<p class="sub-label">{t('about.stack')}</p>
+					<ul class="stack-list">
 						{stack.map((item) => <li>{item}</li>)}
 					</ul>
 				</div>
-			</div>
-		</section>
-
-		<section class="section wrap" id="contact">
-			<div class="contact-box">
-				<div class="contact-copy">
-					<p class="eyebrow">{t('contact.eyebrow')}</p>
-					<h2>{t('contact.title')}</h2>
-					<p>{t('contact.text')}</p>
-				</div>
-
-				<a class="btn primary" href={site.github}>
-					{t('contact.cta')}
-					<span class="arrow" aria-hidden="true">↗</span>
-				</a>
 			</div>
 		</section>
 	</main>

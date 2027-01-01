@@ -20,8 +20,8 @@ export const projectOverrides: Record<string, ProjectOverride> = {
 		logo: 'projects/relay.webp',
 		url: 'https://github.com/positroniumlabs/relay-ts',
 		description: {
-			de: 'Regie für TikTok LIVE auf YouTube. Die Regie-Queue schaltet zwischen Livestreams, lokalen Videos und Pausenbildern um, während die YouTube-Ausgabe und die Overlays weiterlaufen.',
-			en: 'Production control for bringing TikTok LIVE to YouTube. The playout queue switches between live streams, local videos and pause screens while the YouTube output and overlays stay online.',
+			de: 'Regie für TikTok LIVE auf YouTube — schaltet nahtlos zwischen Livestreams, Videos und Pausenbildern, während Ausgabe und Overlays weiterlaufen.',
+			en: 'Production control for TikTok LIVE on YouTube — switches cleanly between live streams, videos, and pause screens while output and overlays stay online.',
 		},
 		tags: ['TypeScript', 'Vue 3', 'FFmpeg', 'Docker'],
 	},
@@ -32,8 +32,8 @@ export const projectOverrides: Record<string, ProjectOverride> = {
 		logo: 'projects/orion.svg',
 		url: 'https://github.com/protocatzk/orion',
 		description: {
-			de: 'Beobachtet TikTok-LIVE-Watchlists, archiviert Raumereignisse und erfasst Aufzeichnungslücken. Über die Vue-Konsole und die REST-API lassen sich Live-Sessions und importierte TokTracker-Daten auswerten.',
-			en: 'Monitors TikTok LIVE watchlists, archives room events and records gaps in coverage. The Vue console and REST API expose live sessions and imported TokTracker history for analysis.',
+			de: 'Überwacht TikTok-LIVE-Watchlists, archiviert Raumereignisse und erkennt Lücken. Vue-Konsole und REST-API für Live-Sessions und TokTracker-Daten.',
+			en: 'Monitors TikTok LIVE watchlists, archives room events, and tracks coverage gaps. Vue console and REST API for live sessions and TokTracker history.',
 		},
 		tags: ['TypeScript', 'Vue 3', 'PostgreSQL', 'Docker'],
 	},
@@ -43,8 +43,8 @@ export const projectOverrides: Record<string, ProjectOverride> = {
 		predecessor: true,
 		url: 'https://github.com/positroniumlabs/toktracker',
 		description: {
-			de: 'Vorgänger von Orion für TikTok-LIVE-Tracking. TokTracker erfasste Geschenke, Zuschauerzahlen und Einnahmen und stellte sie im Dashboard und in Telegram-Reports bereit. Historische Exporte lassen sich in Orion importieren.',
-			en: 'Orion’s predecessor for TikTok LIVE tracking. TokTracker collected gifts, viewer counts and earnings for its dashboard and Telegram reports. Historical exports can be imported into Orion.',
+			de: 'Vorgänger von Orion für TikTok-LIVE-Tracking mit Dashboard und Telegram-Reports. Exporte lassen sich in Orion importieren.',
+			en: 'Orion’s predecessor for TikTok LIVE tracking with dashboard and Telegram reports. Exports can be imported into Orion.',
 		},
 		tags: ['Python', 'FastAPI', 'Docker', 'MariaDB', 'Redis'],
 	},

@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { formatDate } from '../i18n/utils';
+import { formatDate, useTranslations } from '../i18n/utils';
 import { languageColor } from '../lib/languages';
 import type { Project } from '../lib/projects';
 
@@ -10,26 +10,29 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
+const t = useTranslations(lang);
 const dotColor = languageColor(project.language);
 ---
 
-<a class:list={['mini-project', { predecessor: project.predecessor }]} href={project.url}>
+<a class="mini-project" href={project.url}>
 	<span class="mini-body">
-		<span class="mini-title">{project.title}</span>
+		<span class="mini-title-row">
+			<span class="mini-title">{project.title}</span>
+			{project.predecessor && <span class="mini-badge">{t('projects.predecessorBadge')}</span>}
+		</span>
 		<span class="mini-desc">{project.description}</span>
 	</span>
 
-	<span class="mini-lang">
+	<span class="mini-meta">
 		{
 			project.language && (
-				<>
+				<span class="mini-lang">
 					<span class="lang-dot" style={`--dot: ${dotColor}`} aria-hidden="true" />
 					{project.language}
-				</>
+				</span>
 			)
 		}
+		<span class="mini-updated">{formatDate(project.updatedAt, lang)}</span>
+		<span class="mini-arrow arrow-ext" aria-hidden="true">↗</span>
 	</span>
-
-	<span class="mini-updated">{formatDate(project.updatedAt, lang)}</span>
-	<span class="mini-arrow" aria-hidden="true">↗</span>
 </a>
